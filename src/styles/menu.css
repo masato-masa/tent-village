@@ -1,0 +1,54 @@
+.home-screen {
+  text-align: center;
+}
+.home-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.home-title {
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+}
+/* ホームの絵。木・テント・たき火・木が一列に並ぶ。 */
+.home-hero {
+  position: relative;
+  width: min(86vw, 320px);
+  aspect-ratio: 2 / 1;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #e3f3cf 0%, #f4fbe8 100%);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.home-hero .spr {
+  position: absolute;
+  top: 12%;
+  width: 24%;
+  height: auto;
+}
+.hero-tree {
+  left: 2%;
+}
+.hero-tent {
+  left: 27%;
+}
+.hero-fire {
+  left: 52%;
+  transform-origin: 50% 90%;
+  animation: flick 700ms ease-in-out infinite alternate;
+}
+.hero-tree2 {
+  left: 74%;
+}
+@keyframes flick {
+  to {
+    transform: scale(1.06, 0.96);
+  }
+}
+
+.home-progress {
+  color: var(--star);
+  font-weight: 700;
+  font-size: 15px;
+}
