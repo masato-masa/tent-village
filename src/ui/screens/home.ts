@@ -25,12 +25,10 @@ export function renderHome(root: HTMLElement, deps: Deps): () => void {
         <div class="home">
           <div class="home-art">${art()}</div>
           <h1 class="home-title">テントむら</h1>
-          <p class="home-sub">木の となりに テントを たてよう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${total > 0 ? 'つづきから' : 'はじめる'}</button>
             <button class="home-btn select-btn" type="button">ステージを えらぶ</button>
           </div>
-          <p class="home-progress">★ ${total} / ${ALL_LEVELS.length * 3}</p>
         </div>
         <button class="dev-pill" type="button">テスト用</button>
       </div>`;

@@ -8,6 +8,9 @@
   touch-action: none; /* 盤の操作で画面が動かない・ダブルタップで拡大しない */
   -webkit-user-select: none;
   user-select: none;
+  /* 盤を画面幅いっぱいに（共通の左右余白 16px → 6px） */
+  padding-left: calc(6px + env(safe-area-inset-left));
+  padding-right: calc(6px + env(safe-area-inset-right));
 }
 .status-bar .stat-num {
   font-size: 18px;
@@ -25,16 +28,16 @@
 }
 
 /* 盤。幅だけで寸法が決まり、操作では 1px も動かない（マスは固定の grid、子は absolute）。
-   数字の行・列は 0.6 マス分。下の 1 行（.msg-line）の高さ 44px ぶんを引いてある。 */
+   数字の行・列は 0.5 マス分。下の 1 行（.msg-line）の高さ 44px ぶんを引いてある。 */
 .board {
   position: relative;
   flex: none;
-  width: min(100%, calc((100dvh - 232px - 52px) * var(--cols) / var(--rows)));
+  width: min(100%, calc((100dvh - 190px - 52px) * var(--cols) / var(--rows)));
   aspect-ratio: var(--cols) / var(--rows);
-  padding: 6px;
+  padding: 3px;
   background: var(--sea);
   border-radius: 20px;
-  box-shadow: var(--shadow-lg), inset 0 -3px 0 rgb(0 0 0 / 0.1);
+  box-shadow: 0 4px 14px rgb(115 80 86 / 0.1);
   touch-action: none;
   cursor: pointer;
   container-type: inline-size;
@@ -44,8 +47,8 @@
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 0.6fr repeat(var(--nx), 1fr);
-  grid-template-rows: 0.6fr repeat(var(--ny), 1fr);
+  grid-template-columns: 0.5fr repeat(var(--nx), 1fr);
+  grid-template-rows: 0.5fr repeat(var(--ny), 1fr);
 }
 
 /* 数字。行・列のテントの数。そろったら薄く、超えたら赤。 */
@@ -144,7 +147,7 @@
 
 /* クリア: テントに火が灯る */
 .board.won {
-  box-shadow: var(--shadow-lg), 0 0 0 4px rgb(255 190 80 / 0.55), inset 0 -3px 0 rgb(0 0 0 / 0.1);
+  box-shadow: 0 0 0 4px rgb(255 190 80 / 0.55);
   transition: box-shadow 0.5s;
 }
 .cell.lit::before {
@@ -213,7 +216,7 @@
   justify-content: center;
   gap: 6px;
   font-size: 2.4rem;
-  margin: 2px 0;
+  margin: 2px 0 14px;
 }
 .stars .star {
   position: static;
@@ -233,10 +236,6 @@
     opacity: 0;
   }
 }
-.message-sub {
-  margin: 0 0 12px;
-  color: var(--muted);
-}
 .message-buttons {
   display: grid;
   gap: 8px;
@@ -245,7 +244,7 @@
 /* 幅 340px 以下（320 幅）: 余白を詰める */
 @media (max-width: 340px) {
   .board {
-    padding: 4px;
+    padding: 3px;
   }
   .msg-line {
     font-size: 12px;

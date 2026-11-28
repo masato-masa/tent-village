@@ -125,7 +125,7 @@ const seen = new Set<string>();
 let levelIdx = 0;
 const t0 = Date.now();
 WORLDS.forEach((world, wi) => {
-  const levels: unknown[] = [];
+  const made: { lv: { id: string; rows: string[]; rowN: number[]; colN: number[]; sol: string[]; tier: number; t3: number }; rounds: number[]; trees: number }[] = [];
   world.specs.forEach((spec, li) => {
     levelIdx++;
     let found: { rows: string[]; sol: string[]; rowN: number[]; colN: number[]; tier: number; t3: number; rounds: number[] } | null = null;
@@ -155,9 +155,14 @@ WORLDS.forEach((world, wi) => {
     }
     if (!found) throw new Error(`面 ${wi + 1}-${li + 1} が作れない`);
     const lv = { id: `${wi + 1}-${li + 1}`, rows: found.rows, rowN: found.rowN, colN: found.colN, sol: found.sol, tier: found.tier, t3: found.t3 };
-    levels.push(lv);
+    made.push({ lv, rounds: found.rounds, trees: spec.trees });
     console.log(`${lv.id} ${spec.w}x${spec.h} 木${spec.trees} 段階${found.tier} 手筋の回数 ${found.rounds.join('/')} （試行 ${attempt + 1}）`);
   });
+  // TV-4: ワールド内を「推論の段階 → 仮定の回数 → 木の数 → 段階 2 の手筋の回数」の順に並べ替える（面 ID は 1..8 の位置のまま）。
+  // 作るときは位置ごとの仕様で作るので、仕様の並びが単調でなくても、ここで難度順にそろえる。
+  made.sort((a, b) => a.lv.tier - b.lv.tier || a.rounds[2]! - b.rounds[2]! || a.trees - b.trees || a.rounds[1]! - b.rounds[1]!);
+  const levels = made.map((m, i) => ({ ...m.lv, id: `${wi + 1}-${i + 1}` }));
+  levels.forEach((l, i) => console.log(`  並べ替え後 ${l.id} 段階${l.tier} 仮定${l.t3} 木${made[i]!.trees} 手筋 ${made[i]!.rounds.join('/')}`));
   out.push({ name: world.name, trick: world.trick, levels });
 });
 writeFileSync('src/levels.json', JSON.stringify(out, null, 1) + '\n');

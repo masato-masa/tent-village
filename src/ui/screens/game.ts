@@ -71,11 +71,10 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         </div>
         <div class="status-bar">
           <span class="stat"><span class="stat-label">テント</span><span class="stat-num placed">0</span><span class="stat-label">/ ${total}</span></span>
-          <span class="stat"><span class="stat-label">ヒント</span><span class="stat-num hintn">0</span></span>
         </div>
       </header>
       <div class="board-wrap">
-        <div class="board" style="--cols:${w + 0.6};--rows:${h + 0.6}">
+        <div class="board" style="--cols:${w + 0.5};--rows:${h + 0.5}">
           <div class="field" style="--nx:${w};--ny:${h}">${cells}</div>
         </div>
         <p class="msg-line" aria-live="polite"></p>
@@ -90,7 +89,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         <div class="sheet message-card">
           <p class="message-title">できた!</p>
           <div class="stars"></div>
-          <p class="message-sub"></p>
           <div class="message-buttons">
             <button class="sheet-btn next-btn" type="button">つぎへ</button>
             <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
@@ -105,7 +103,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const fieldEl = q<HTMLElement>('.field');
   const msgEl = q<HTMLElement>('.msg-line');
   const placedEl = q<HTMLElement>('.placed');
-  const hintnEl = q<HTMLElement>('.hintn');
   const undoBtn = q<HTMLButtonElement>('.undo-btn');
   const grassBtn = q<HTMLButtonElement>('.grass-btn');
   const msg = q<HTMLElement>('.game-message');
@@ -151,7 +148,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       el.classList.toggle('done', cc[x] === p.colN[x]);
     });
     placedEl.textContent = String(n);
-    hintnEl.textContent = String(hints);
     undoBtn.disabled = history.length === 0;
     // 盤の下の 1 行: まちがい > ヒント > 手引き
     let touch = false;
@@ -269,7 +265,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     deps.store.record(level.id, stars);
     sfx.clear();
     q('.stars').innerHTML = [0, 1, 2].map((i) => `<span class="star${i < stars ? ' on' : ''}" style="--i:${i}">★</span>`).join('');
-    q('.message-sub').textContent = hints === 0 ? 'ヒントなしで クリア!' : `ヒント ${hints} 回 ・ ヒントなしで ★3`;
     msg.hidden = false;
   }
 
